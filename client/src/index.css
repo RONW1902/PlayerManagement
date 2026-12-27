@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: dark;
+  --background: #050608;
+  --card: #181b24;
+  --card-gradient: linear-gradient(135deg, #1f2230 0%, #151821 100%);
+  --foreground: #ffffff;
+  --muted: #8a8fa3;
+  --border: rgba(255, 255, 255, 0.07);
+  --secondary: #46425f;
+  --accent: #2fbf8a;
+  --accent-start: #227a68;
+  --input: rgba(255, 255, 255, 0.035);
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+  --danger: #f07178;
+  --sidebar: #0b0d12;
+}
+
+:root.light {
+  color-scheme: light;
+  --background: #ffffff;
+  --card: #ffffff;
+  --card-gradient: linear-gradient(#ffffff, #ffffff);
+  --foreground: #151821;
+  --muted: #6f7485;
+  --border: rgba(34, 122, 104, 0.16);
+  --secondary: #d9d6e5;
+  --accent: #227a68;
+  --accent-start: #227a68;
+  --input: #ffffff;
+  --shadow: 0 10px 30px rgba(20, 30, 28, 0.06);
+  --danger: #c83e4d;
+  --sidebar: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html, body, #root {
+    min-height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    transition: background-color 200ms, color 200ms;
+  }
+  button, input, select, textarea {
+    font: inherit;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid #35d99b;
+    outline-offset: 2px;
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .surface {
+    background: var(--card-gradient);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+    transition: box-shadow 200ms, border-color 200ms, transform 200ms;
+  }
+  .surface-hover:hover {
+    border-color: rgba(47, 191, 138, 0.3);
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.22), 0 0 24px rgba(47, 191, 138, 0.07);
+  }
+  .field {
+    width: 100%;
+    min-height: 40px;
+    border: 1px solid var(--border);
+    background: var(--input);
+    color: var(--foreground);
+    border-radius: 10px;
+    padding: 8px 12px;
+    transition: border-color 200ms;
+  }
+  .field option {
+    background: var(--card);
+    color: var(--foreground);
+  }
+  .field::placeholder {
+    color: var(--muted);
+  }
+  input[type="range"] {
+    accent-color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
